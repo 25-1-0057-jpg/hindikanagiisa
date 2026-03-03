@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hindi Ka Nag-iisa | Mental Health Advocacy for Filipino Youth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --warm-white: #FFFDF9;
+      --amber: #E8A24A;
+      --amber-light: #F5C97A;
+      --coral: #E06B5A;
+      --teal: #2A7C76;
+      --teal-dark: #1B5550;
+      --teal-light: #4AADA6;
+      --gold: #C9922A;
+      --charcoal: #2C2C2C;
+      --text-mid: #5A5A5A;
+      --text-light: #8A8A8A;
+      --border: #E8DECE;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,246,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--teal-dark);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); display: inline-block; }
+    .nav-links { display: flex; gap: 36px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--text-mid); text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); color: white !important;
+      padding: 9px 22px; border-radius: 40px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--teal-dark) !important; color: white !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 80px 80px;
+      position: relative;
+      overflow: hidden;
+      background: var(--warm-white);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 20%, rgba(42,124,118,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 20% 80%, rgba(224,107,90,0.07) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--coral); font-weight: 600; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 32px; height: 2px; background: var(--coral); display: inline-block;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      line-height: 1.08;
+      font-weight: 900;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: var(--text-mid); margin-bottom: 28px;
+    }
+    .hero-desc {
+      font-size: 1rem; line-height: 1.75; color: var(--text-mid);
+      max-width: 480px; margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal);
+      color: white; border: none;
+      padding: 14px 32px; border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.03em;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.25s; display: inline-block;
+      box-shadow: 0 8px 24px rgba(42,124,118,0.28);
+    }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(42,124,118,0.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--charcoal); border: 1.5px solid var(--charcoal);
+      padding: 13px 32px; border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; letter-spacing: 0.03em;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.25s; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: white; transform: translateY(-2px); }
+
+    /* hero visual */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-circle-wrap {
+      position: relative; width: 460px; height: 460px;
+    }
+    .hero-circle-bg {
+      width: 460px; height: 460px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(42,124,118,0.12) 0%, rgba(232,162,74,0.14) 100%);
+      position: absolute;
+    }
+    .hero-circle-inner {
+      position: absolute; top: 40px; left: 40px;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: linear-gradient(145deg, #2A7C76 0%, #1B5550 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 48px;
+      box-shadow: 0 30px 80px rgba(27,85,80,0.3);
+    }
+    .hero-circle-inner .big-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: rgba(255,255,255,0.15);
+      line-height: 0.8; margin-bottom: 8px;
+    }
+    .hero-circle-inner p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-style: italic;
+      color: rgba(255,255,255,0.95); line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .hero-circle-inner .attribution {
+      font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+      color: var(--amber-light); letter-spacing: 0.06em; text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* floating badges */
+    .badge {
+      position: absolute;
+      background: white;
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; gap: 10px;
+      animation: float 4s ease-in-out infinite;
+    }
+    .badge:nth-child(2) { top: 20px; right: -20px; animation-delay: 0.5s; }
+    .badge:nth-child(3) { bottom: 60px; left: -30px; animation-delay: 1s; }
+    .badge:nth-child(4) { bottom: 160px; right: -40px; animation-delay: 1.5s; }
+    .badge-icon { font-size: 1.4rem; }
+    .badge-stat { font-size: 1.1rem; color: var(--coral); font-family: 'Playfair Display', serif; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--teal-dark);
+      padding: 48px 80px;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 0 24px;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900;
+      color: var(--amber-light);
+      display: block; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.82rem; color: rgba(255,255,255,0.7);
+      line-height: 1.5; letter-spacing: 0.03em;
+    }
+
+    /* ── SECTION DEFAULTS ── */
+    section { padding: 100px 80px; }
+    .section-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--coral); font-weight: 600; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--coral); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 20px;
+    }
+    .section-title em { font-style: italic; color: var(--teal); }
+    .section-lead {
+      font-size: 1.05rem; line-height: 1.8; color: var(--text-mid);
+      max-width: 640px; margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--warm-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-cards { display: flex; flex-direction: column; gap: 20px; }
+    .about-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 32px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .about-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .about-card-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .about-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .about-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ── ISSUE ── */
+    .issue { background: var(--teal-dark); }
+    .issue .section-eyebrow { color: var(--amber-light); }
+    .issue .section-eyebrow::before { background: var(--amber-light); }
+    .issue .section-title { color: white; }
+    .issue .section-title em { color: var(--amber-light); }
+    .issue .section-lead { color: rgba(255,255,255,0.72); }
+
+    .issue-cards {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    }
+    .issue-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 36px 32px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .issue-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--coral) 100%);
+    }
+    .issue-card:hover { background: rgba(255,255,255,0.11); }
+    .issue-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900;
+      color: var(--amber-light); line-height: 1; margin-bottom: 12px;
+      display: block;
+    }
+    .issue-card h3 { color: white; font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+    .issue-card p { color: rgba(255,255,255,0.65); font-size: 0.87rem; line-height: 1.7; }
+
+    /* ── WHAT WE DO ── */
+    .what { background: var(--cream); }
+    .what-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 28px;
+    }
+    .what-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 40px;
+      transition: all 0.28s;
+      position: relative; overflow: hidden;
+    }
+    .what-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 100%);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .what-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+    .what-card:hover::after { transform: scaleX(1); }
+    .what-card-tag {
+      display: inline-block;
+      background: rgba(42,124,118,0.1); color: var(--teal);
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .what-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .what-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; }
+    .what-card .card-emoji { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+
+    /* ── RESOURCES ── */
+    .resources { background: var(--warm-white); }
+    .resources-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    }
+    .resource-card {
+      border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 32px 28px;
+      background: white; text-decoration: none; color: inherit;
+      transition: all 0.25s; display: block;
+    }
+    .resource-card:hover { border-color: var(--teal); box-shadow: 0 12px 40px rgba(42,124,118,0.12); transform: translateY(-4px); }
+    .resource-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+    .resource-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .resource-card .hotline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--coral);
+      display: block; margin: 10px 0 8px;
+    }
+    .resource-card p { font-size: 0.84rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ── GET INVOLVED ── */
+    .involved {
+      background: linear-gradient(135deg, #FDF6EC 0%, #EAF4F3 100%);
+      text-align: center;
+    }
+    .involved .section-eyebrow { justify-content: center; }
+    .involved .section-eyebrow::before { display: none; }
+    .involved .section-title { text-align: center; }
+    .involved .section-lead { text-align: center; margin: 0 auto 56px; }
+    .involved-cards {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; max-width: 900px; margin: 0 auto;
+    }
+    .involved-card {
+      background: white; border-radius: 20px;
+      padding: 40px 28px; text-align: center;
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+    .involved-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
+    .involved-card .ic-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .ic-teal { background: rgba(42,124,118,0.12); }
+    .ic-coral { background: rgba(224,107,90,0.12); }
+    .ic-amber { background: rgba(232,162,74,0.12); }
+    .involved-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .involved-card p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 22px; }
+    .btn-sm {
+      display: inline-block; padding: 10px 24px; border-radius: 30px;
+      font-size: 0.82rem; font-weight: 600; text-decoration: none;
+      transition: all 0.22s;
+    }
+    .btn-sm-teal { background: var(--teal); color: white; }
+    .btn-sm-teal:hover { background: var(--teal-dark); }
+    .btn-sm-coral { background: var(--coral); color: white; }
+    .btn-sm-coral:hover { background: #c55a4a; }
+    .btn-sm-amber { background: var(--amber); color: white; }
+    .btn-sm-amber:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.8);
+      padding: 64px 80px 40px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 56px;
+    }
+    .footer-brand .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 16px;
+    }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.75; color: rgba(255,255,255,0.55); max-width: 280px; }
+    .footer-col h4 {
+      color: white; font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.12em; font-weight: 600; margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      text-decoration: none; color: rgba(255,255,255,0.55);
+      font-size: 0.88rem; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--amber-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+    .footer-hashtag {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem; font-style: italic;
+      color: var(--amber-light);
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 110px 40px 80px; text-align: center; }
+      .hero-visual { display: none; }
+      .hero-desc { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-eyebrow { justify-content: center; }
+      section { padding: 72px 40px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .issue-cards, .resources-grid, .involved-cards { grid-template-columns: 1fr 1fr; }
+      .what-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr 1fr; gap: 32px; padding: 48px 40px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 32px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 90px 24px 60px; }
+      section { padding: 60px 24px; }
+      .issue-cards, .resources-grid, .involved-cards { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      footer { padding: 48px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="dot"></span>
+    Hindi Ka Nag-iisa
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#issue">The Issue</a>
+    <a href="#what-we-do">What We Do</a>
+    <a href="#resources">Resources</a>
+    <a href="#get-involved" class="nav-cta">Get Involved</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Mental Health Advocacy for Filipino Youth</div>
+    <h1>Hindi Ka<br/><em>Nag-iisa.</em></h1>
+    <p class="hero-tagline">— You Are Not Alone.</p>
+    <p class="hero-desc">
+      A youth-led ICT advocacy campaign dedicated to breaking the silence on mental health in the Philippines. We spread awareness, fight stigma, and connect young Filipinos to the support they deserve.
+    </p>
+    <div class="hero-actions">
+      <a href="#what-we-do" class="btn-primary">Explore the Campaign</a>
+      <a href="#resources" class="btn-outline">Find Help Now</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-circle-wrap">
+      <div class="hero-circle-bg"></div>
+      <div class="hero-circle-inner">
+        <div class="big-quote">"</div>
+        <p>Your feelings are valid. Asking for help is a sign of strength, not weakness.</p>
+        <span class="attribution">Hindi Ka Nag-iisa</span>
+      </div>
+
+      <div class="badge" style="top:20px;right:-20px;">
+        <span class="badge-icon">🧠</span>
+        <div>
+          <div class="badge-stat">1 in 4</div>
+          <div style="font-size:0.72rem;color:#666;">Filipinos affected</div>
+        </div>
+      </div>
+
+      <div class="badge" style="bottom:80px;left:-30px;">
+        <span class="badge-icon">💬</span>
+        <div>
+          <div class="badge-stat">86M</div>
+          <div style="font-size:0.72rem;color:#666;">Social media users</div>
+        </div>
+      </div>
+
+      <div class="badge" style="bottom:190px;right:-45px;">
+        <span class="badge-icon">🤝</span>
+        <div>
+          <div class="badge-stat">50K+</div>
+          <div style="font-size:0.72rem;color:#666;">Youth to reach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip">
+  <div class="stat-item fade-up">
+    <span class="stat-number">3.4%</span>
+    <span class="stat-label">of Filipino adolescents have<br/>attempted suicide at least once</span>
+  </div>
+  <div class="stat-item fade-up delay-1">
+    <span class="stat-number">1:250K</span>
+    <span class="stat-label">ratio of psychiatrists to<br/>population in the Philippines</span>
+  </div>
+  <div class="stat-item fade-up delay-2">
+    <span class="stat-number">72%</span>
+    <span class="stat-label">of Filipinos do not seek<br/>help due to stigma</span>
+  </div>
+  <div class="stat-item fade-up delay-3">
+    <span class="stat-number">15–29</span>
+    <span class="stat-label">age group most at risk<br/>for suicide in the Philippines</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-eyebrow">About the Advocacy</div>
+      <h2 class="section-title">A Campaign Born from <em>Empathy</em> and Action</h2>
+      <p class="section-lead">
+        "Hindi Ka Nag-iisa" is a student-led ICT-based mental health advocacy project created in response to the growing mental health crisis among Filipino youth. We believe that every young Filipino deserves to know: you are seen, you are heard, and you are never alone.
+      </p>
+      <p style="font-size:0.95rem;line-height:1.8;color:var(--text-mid);margin-bottom:32px;">
+        Through digital platforms, peer storytelling, and accessible resources, our campaign aims to dismantle the deep-rooted stigma surrounding mental health — replacing silence with open, compassionate conversation.
+      </p>
+      <a href="#what-we-do" class="btn-primary">See What We Do</a>
+    </div>
+    <div class="about-cards fade-up delay-2">
+      <div class="about-card">
+        <div class="about-card-icon">🌱</div>
+        <div>
+          <h3>Our Mission</h3>
+          <p>To reduce mental health stigma and increase mental health literacy among Filipino youth aged 13–24 through accessible, culturally sensitive, and ICT-powered advocacy.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🔭</div>
+        <div>
+          <h3>Our Vision</h3>
+          <p>A Philippines where every young person feels safe to speak about their mental health, seek help without shame, and access the support they need.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">💡</div>
+        <div>
+          <h3>Our Approach</h3>
+          <p>We leverage the power of social media, community building, peer support, and digital tools to reach, educate, and uplift the Filipino youth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ISSUE ── -->
+<section class="issue" id="issue">
+  <div class="section-eyebrow fade-up">Understanding the Crisis</div>
+  <h2 class="section-title fade-up">Why Mental Health <em>Cannot Wait</em></h2>
+  <p class="section-lead fade-up">
+    Mental health is one of the most pressing yet under-addressed issues facing the Philippines today. Here is why this issue demands urgent attention from all of us.
+  </p>
+
+  <div class="issue-cards">
+    <div class="issue-card fade-up">
+      <span class="num">01</span>
+      <h3>The Silent Epidemic</h3>
+      <p>Mental and behavioral disorders are among the top causes of morbidity in the Philippines. Depression and anxiety disorders affect millions of Filipinos, yet most cases go undiagnosed and untreated. (DOH, 2021)</p>
+    </div>
+    <div class="issue-card fade-up delay-1">
+      <span class="num">02</span>
+      <h3>The Stigma Barrier</h3>
+      <p>Deep-rooted cultural attitudes equate mental illness with weakness, spiritual failure, or personal shame. This prevents young Filipinos from openly discussing their struggles or seeking professional help.</p>
+    </div>
+    <div class="issue-card fade-up delay-2">
+      <span class="num">03</span>
+      <h3>The Access Gap</h3>
+      <p>With only 1 psychiatrist per 250,000 Filipinos and mental health services concentrated in urban areas, most young Filipinos — especially those in rural provinces — have virtually no access to care. (WHO, 2019)</p>
+    </div>
+    <div class="issue-card fade-up delay-3">
+      <span class="num">04</span>
+      <h3>Youth at the Center</h3>
+      <p>Young Filipinos aged 15–29 bear the heaviest burden. Suicide ranks among the top causes of death in this age group, with school-related stress, family pressure, and online bullying as key contributing factors. (PSA, 2022)</p>
+    </div>
+    <div class="issue-card fade-up delay-4">
+      <span class="num">05</span>
+      <h3>The Pandemic Effect</h3>
+      <p>COVID-19 dramatically worsened the mental health landscape. School closures, social isolation, and economic anxiety pushed many young Filipinos into anxiety, depression, and despair with limited support available.</p>
+    </div>
+    <div class="issue-card fade-up delay-5">
+      <span class="num">06</span>
+      <h3>The Digital Opportunity</h3>
+      <p>The Philippines has 86 million social media users — one of the highest rates in the world. ICT platforms represent an unprecedented opportunity to reach youth where they already are. (DataReportal, 2023)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT WE DO ── -->
+<section class="what" id="what-we-do">
+  <div class="section-eyebrow fade-up">Our ICT-Based Initiatives</div>
+  <h2 class="section-title fade-up">What We <em>Do</em></h2>
+  <p class="section-lead fade-up">
+    "Hindi Ka Nag-iisa" uses the full power of ICT to deliver mental health awareness across multiple platforms — meeting young Filipinos exactly where they are.
+  </p>
+
+  <div class="what-grid">
+    <div class="what-card fade-up">
+      <span class="card-emoji">📱</span>
+      <span class="what-card-tag">Social Media</span>
+      <h3>Digital Awareness Campaign</h3>
+      <p>We create and distribute relatable, stigma-reducing content across Facebook, Instagram, TikTok, and Twitter/X. Our posts include short videos, illustrated infographics, animated explainers, and real personal stories shared with full consent — all in Filipino and English.</p>
+    </div>
+    <div class="what-card fade-up delay-1">
+      <span class="card-emoji">🌐</span>
+      <span class="what-card-tag">Online Hub</span>
+      <h3>Mental Health Resource Website</h3>
+      <p>Our central online platform hosts evidence-based articles, self-assessment tools, practical coping strategies, and a directory of free and low-cost mental health services available throughout the Philippines — from Luzon to Mindanao.</p>
+    </div>
+    <div class="what-card fade-up delay-2">
+      <span class="card-emoji">📲</span>
+      <span class="what-card-tag">Mobile App</span>
+      <h3>Companion Mobile Application</h3>
+      <p>Our free mobile app features daily mood tracking, guided meditation, breathing exercises, crisis hotline directories, and an AI-powered chatbot that provides initial emotional support and connects users to professional help when needed.</p>
+    </div>
+    <div class="what-card fade-up delay-3">
+      <span class="card-emoji">🎤</span>
+      <span class="what-card-tag">Community Events</span>
+      <h3>Online Webinars & Live Sessions</h3>
+      <p>We host monthly online webinars, forums, and live Q&A sessions with licensed mental health professionals, youth advocates, and community leaders. All sessions are streamed live and recorded for future access — completely free to attend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESOURCES ── -->
+<section class="resources" id="resources">
+  <div class="section-eyebrow fade-up">If You Need Help</div>
+  <h2 class="section-title fade-up">You Don't Have to Face This <em>Alone</em></h2>
+  <p class="section-lead fade-up">
+    These are trusted mental health resources available to Filipinos. Reaching out is brave. You deserve support.
+  </p>
+
+  <div class="resources-grid">
+    <a href="tel:1553" class="resource-card fade-up">
+      <span class="resource-icon">📞</span>
+      <h3>NCMH Crisis Hotline</h3>
+      <span class="hotline">1553</span>
+      <p>National Center for Mental Health — 24/7 mental health crisis line available to all Filipinos. Free to call.</p>
+    </a>
+    <a href="tel:028044673" class="resource-card fade-up delay-1">
+      <span class="resource-icon">💛</span>
+      <h3>In Touch Crisis Line</h3>
+      <span class="hotline">(02) 8804-4673</span>
+      <p>A free, confidential emotional support and crisis intervention service open 24 hours a day, 7 days a week.</p>
+    </a>
+    <a href="tel:117" class="resource-card fade-up delay-2">
+      <span class="resource-icon">🆘</span>
+      <h3>Hopeline Philippines</h3>
+      <span class="hotline">2919</span>
+      <p>Hopeline offers free confidential emotional support to individuals in crisis. Available 24/7 for Globe and TM subscribers.</p>
+    </a>
+    <a href="#" class="resource-card fade-up delay-3">
+      <span class="resource-icon">🏥</span>
+      <h3>National Center for Mental Health</h3>
+      <span class="hotline" style="font-size:1.1rem;">ncmh.doh.gov.ph</span>
+      <p>The DOH-run national psychiatric hospital offering outpatient services, community mental health programs, and referrals.</p>
+    </a>
+    <a href="#" class="resource-card fade-up delay-4">
+      <span class="resource-icon">🎓</span>
+      <h3>University Guidance Centers</h3>
+      <span class="hotline" style="font-size:1rem;">Check your school</span>
+      <p>Most universities and colleges in the Philippines have free guidance and counseling offices. Reach out to yours today.</p>
+    </a>
+    <a href="#" class="resource-card fade-up delay-5">
+      <span class="resource-icon">💬</span>
+      <h3>Peer Support Community</h3>
+      <span class="hotline" style="font-size:1rem;">Join Our Community</span>
+      <p>Connect with our trained peer support volunteers for non-clinical emotional support and a space to be heard without judgment.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ── GET INVOLVED ── -->
+<section class="involved" id="get-involved">
+  <div class="section-eyebrow fade-up">Take Action</div>
+  <h2 class="section-title fade-up">You Can Make a <em>Difference</em></h2>
+  <p class="section-lead fade-up">
+    Mental health advocacy is everyone's responsibility. Whether you want to learn, volunteer, or spread the word — there's a place for you in this movement.
+  </p>
+
+  <div class="involved-cards">
+    <div class="involved-card fade-up">
+      <div class="ic-icon ic-teal">🤝</div>
+      <h3>Volunteer as a Peer Supporter</h3>
+      <p>Undergo our free online Mental Health First Aid training and become a peer support volunteer for Filipino youth in need.</p>
+      <a href="#" class="btn-sm btn-sm-teal">Sign Up</a>
+    </div>
+    <div class="involved-card fade-up delay-2">
+      <div class="ic-icon ic-coral">📣</div>
+      <h3>Spread Awareness</h3>
+      <p>Share our content on social media, start conversations in your school, and help us reach more young Filipinos with the message that they are not alone.</p>
+      <a href="#" class="btn-sm btn-sm-coral">Share Now</a>
+    </div>
+    <div class="involved-card fade-up delay-4">
+      <div class="ic-icon ic-amber">🌟</div>
+      <h3>Share Your Story</h3>
+      <p>Your experience could be the story that helps someone else take their first step toward healing. Submit your story to inspire others.</p>
+      <a href="#" class="btn-sm btn-sm-amber">Share Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Hindi Ka Nag-iisa</div>
+      <p>A youth-led ICT mental health advocacy campaign for Filipino youth. Breaking the silence, one conversation at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#issue">The Issue</a></li>
+        <li><a href="#what-we-do">What We Do</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#get-involved">Get Involved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Help</h4>
+      <ul>
+        <li><a href="tel:1553">NCMH Hotline: 1553</a></li>
+        <li><a href="tel:028044673">In Touch: 02-8804-4673</a></li>
+        <li><a href="#">Hopeline: 2919</a></li>
+        <li><a href="#">Peer Support Community</a></li>
+        <li><a href="#">Find a Counselor</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Hindi Ka Nag-iisa. Made with 💛 by Filipino youth, for Filipino youth.</p>
+    <span class="footer-hashtag">#HindiKaNagIisa &nbsp;#MentalHealthPH</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth active nav link
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
